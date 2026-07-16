@@ -2,6 +2,7 @@ package main
 
 import (
 	"groupie-tracker/api"
+	"groupie-tracker/handler"
 	"groupie-tracker/model"
 	"log"
 )
@@ -11,29 +12,10 @@ const locationsUrL = "https://groupietrackers.herokuapp.com/api/locations"
 const datesURL = "https://groupietrackers.herokuapp.com/api/dates"
 const relationsURL = "https://groupietrackers.herokuapp.com/api/relation"
 
-type LocationResponse struct {
-	Index []model.Location `json:"index"`
-}
-
-type DatesResponse struct {
-	Index []model.Date `json:"index"`
-}
-
-type RelationResponse struct {
-	Index []model.Relation `json:"index"`
-}
-
 var artists []model.Artist
-var locations LocationResponse
-var dates DatesResponse
-var relations RelationResponse
-
-type App struct {
-	Artists   []model.Artist
-	Locations []model.Location
-	Dates     []model.Date
-	Relations []model.Relation
-}
+var locations model.Location
+var dates model.Dates
+var relations model.Relations
 
 func main() {
 	// mux := http.NewServeMux()
@@ -57,5 +39,14 @@ func main() {
 	if err != nil {
 		log.Fatalf("startup failed: %v", err)
 	}
+
+	app := model.App{
+		Artists:   artists,
+		Locations: locations.Index,
+		Dates:     dates.Index,
+		Relations: relations.Index,
+	}
+
+	appHandler := handler.NewHandler(&app)
 
 }
