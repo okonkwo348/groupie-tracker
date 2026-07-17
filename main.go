@@ -1,10 +1,12 @@
 package main
 
 import (
+	"fmt"
 	"groupie-tracker/api"
 	"groupie-tracker/handler"
 	"groupie-tracker/model"
 	"log"
+	"net/http"
 )
 
 const artistsURL = "https://groupietrackers.herokuapp.com/api/artists"
@@ -47,6 +49,12 @@ func main() {
 		Relations: relations.Index,
 	}
 
-	appHandler := handler.NewHandler(&app)
+	h := handler.NewHandler(&app)
+
+	http.HandleFunc("/", h.HomeHandler)
+	http.HandleFunc("/artist", h.ArtistHandler)
+
+	fmt.Println("http://localhost:8080")
+	log.Fatal((http.ListenAndServe(":8080", nil)))
 
 }
