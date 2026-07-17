@@ -8,11 +8,12 @@
 <body>
     {{range  .Artists}}
 
-        <div>
-            <img src="{{.Image}}" alt="Artist Image" width :="200">
-            <h2>{{.Name}}</h2>
-            <h4>{{.Members}}</h4>
-        </div>
+       <a href="/artist?id={{.Id}}">
+            <div>
+                <img src="{{.Image}}" alt="{{.Name}}">
+                <h2>{{.Name}}</h2>
+            </div>
+        </a>
     {{end}}
 </body>
 </html>

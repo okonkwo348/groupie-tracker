@@ -24,7 +24,19 @@ func (h *Handler) ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "400 Bad Request", http.StatusBadRequest)
 		return
 	}
-	var data model.Artist
+	type ArtistPageData struct {
+		Artist   []model.Artist
+		Location []model.IndexLocation
+		Dates    []model.IndexDates
+		Relation []model.IndexRelations
+	}
+
+	data := ArtistPageData{
+		Artist:   h.App.Artists,
+		Location: h.App.Locations,
+		Dates:    h.App.Dates,
+		Relation: h.App.Relations,
+	}
 
 	for _, artist := range h.App.Artists {
 		if artist.Id == idNun {
