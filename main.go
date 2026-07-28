@@ -42,11 +42,26 @@ func main() {
 		log.Fatalf("startup failed: %v", err)
 	}
 
+	locationMap := make(map[int]model.IndexLocation)
+	for _, location := range locations.Index {
+		locationMap[location.Id] = location
+	}
+
+	dateMap := make(map[int]model.IndexDates)
+	for _, date := range dates.Index {
+		dateMap[date.Id] = date
+	}
+
+	relationMap := make(map[int]model.IndexRelations)
+	for _, relation := range relations.Index {
+		relationMap[relation.Id] = relation
+	}
+
 	app := model.App{
 		Artists:   artists,
-		Locations: locations.Index,
-		Dates:     dates.Index,
-		Relations: relations.Index,
+		Locations: locationMap,
+		Dates:     dateMap,
+		Relations: relationMap,
 	}
 
 	h := handler.NewHandler(&app)
