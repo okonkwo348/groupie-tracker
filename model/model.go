@@ -48,7 +48,7 @@ type Relations struct {
 
 type App struct {
 	Artists   []Artist
-	Locations []IndexLocation
-	Dates     []IndexDates
-	Relations []IndexRelations
+	Locations map[int]IndexLocation
+	Dates     map[int]IndexDates
+	Relations map[int]IndexRelations
 }

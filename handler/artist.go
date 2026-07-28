@@ -40,7 +40,7 @@ func (h *Handler) ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 	for _, artist := range h.App.Artists {
 		if artist.Id == idNun {
-			data = artist
+
 			break
 		}
 	}
