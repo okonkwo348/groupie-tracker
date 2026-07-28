@@ -42,6 +42,7 @@ func main() {
 		log.Fatalf("startup failed: %v", err)
 	}
 
+	// Build lookup maps
 	locationMap := make(map[int]model.IndexLocation)
 	for _, location := range locations.Index {
 		locationMap[location.Id] = location
@@ -63,7 +64,6 @@ func main() {
 		Dates:     dateMap,
 		Relations: relationMap,
 	}
-
 	h := handler.NewHandler(&app)
 
 	http.HandleFunc("/", h.HomeHandler)
