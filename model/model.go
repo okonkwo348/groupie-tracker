@@ -52,3 +52,14 @@ type App struct {
 	Dates     map[int]IndexDates
 	Relations map[int]IndexRelations
 }
+
+type HomePageData struct {
+	Artists []Artist
+}
+
+type ArtistPageData struct {
+	Artist   Artist
+	Location IndexLocation
+	Dates    IndexDates
+	Relation IndexRelations
+}

@@ -24,12 +24,6 @@ func (h *Handler) ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "400 Bad Request", http.StatusBadRequest)
 		return
 	}
-	type ArtistPageData struct {
-		Artist   model.Artist
-		Location model.IndexLocation
-		Dates    model.IndexDates
-		Relation model.IndexRelations
-	}
 
 	var artist model.Artist
 
@@ -41,7 +35,7 @@ func (h *Handler) ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	log.Println("Artist found:", artist)
 
-	data := ArtistPageData{
+	data := model.ArtistPageData{
 		Artist:   artist,
 		Location: h.App.Locations[artist.Id],
 		Dates:    h.App.Dates[artist.Id],

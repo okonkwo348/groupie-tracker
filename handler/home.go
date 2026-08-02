@@ -21,11 +21,7 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	type HomePageData struct {
-		Artists []model.Artist
-	}
-
-	data := HomePageData{
+	data := model.HomePageData{
 		Artists: h.App.Artists,
 	}
 
