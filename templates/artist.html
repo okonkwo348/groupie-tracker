@@ -3,23 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artist</title>
+    <title>{{.Artist.Name}} - Details</title>
 </head>
 <body>
 
-<h1>ARTIST</h1>
+<h1>ARTIST DETAILS</h1>
 
 <div>
-    <img src="{{.Image}}" alt="">
-    <h2>{{.Id}}</h2>
-    <h2>{{.Name}}</h2>
-    <h3>{{.Members}}</h3>
-    <h3>{{.CreationDate}}</h3>
-    <h3>{{.FirstAlbum}}</h3>
-    <h3>{{.ConcertDates}}</h3>
-    <h3>{{.Location.Locations}}</h3>
-    <h3>{{.Dates.Dates}}</h3>
-    <h3>{{.Relation.DatesLocations}}</h3>
+    <!-- 1. Display Image and Basic Info -->
+    <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
+    <h2>ID: {{.Artist.Id}}</h2>
+    <h2>Name: {{.Artist.Name}}</h2>
+    <h3>First Album: {{.Artist.FirstAlbum}}</h3>
+    <h3>Creation Date: {{.Artist.CreationDate}}</h3> <!-- Fixed: Added .Artist prefix -->
+
+    <!-- 2. Cleanly Loop through the Members Slice -->
+    <h3>Band Members:</h3>
+    <ul>
+        {{range .Artist.Members}}
+            <li>{{.}}</li>
+        {{end}}
+    </ul>
+
+    <!-- 3. Display Locations -->
+    <h3>Locations:</h3>
+    <ul>
+        {{range .Location.Locations}}
+            <li>{{.}}</li>
+        {{end}}
+    </ul>
+
+    <!-- 4. Display Dates -->
+    <h3>Concert Dates:</h3>
+    <ul>
+        {{range .Dates.Dates}}
+            <li>{{.}}</li>
+        {{end}}
+    </ul>
+
+    <!-- 5. Display Relations (Map/Object of Dates & Locations) -->
+    <h3>Relations (Dates & Locations):</h3>
+    <ul>
+        {{ range $loc, $dates := .Relation.DatesLocations}}
+        <li><strong>{{$loc}}:</strong>
+            <ul>
+                {{range $dates}}
+                <li>{{.}}</li>
+                {{end}}
+            </ul>
+
+        </li>
+        {{end}}
+    </ul>
 </div>
 
 </body>

@@ -6,7 +6,9 @@ import (
 	"net/http"
 )
 
-var tmpl = template.Must(template.ParseFiles("templates/home.html", "templates/artist.html"))
+var homeTmpl = template.Must(template.ParseFiles("templates/home.html"))
+
+var artistTmpl = template.Must(template.ParseFiles("templates/artist.html"))
 
 func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
@@ -27,7 +29,7 @@ func (h *Handler) HomeHandler(w http.ResponseWriter, r *http.Request) {
 		Artists: h.App.Artists,
 	}
 
-	if err := tmpl.Execute(w, data); err != nil {
+	if err := homeTmpl.Execute(w, data); err != nil {
 		http.Error(w, "500", http.StatusInternalServerError)
 		return
 	}

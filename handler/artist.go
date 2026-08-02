@@ -19,33 +19,36 @@ func (h *Handler) ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	id := r.URL.Query().Get("id")
-	idNun, err := strconv.Atoi(id)
+	idNum, err := strconv.Atoi(id)
 	if err != nil {
 		http.Error(w, "400 Bad Request", http.StatusBadRequest)
 		return
 	}
 	type ArtistPageData struct {
-		Artist   []model.Artist
-		Location []model.IndexLocation
-		Dates    []model.IndexDates
-		Relation []model.IndexRelations
+		Artist   model.Artist
+		Location model.IndexLocation
+		Dates    model.IndexDates
+		Relation model.IndexRelations
 	}
 
-	data := ArtistPageData{
-		Artist:   h.App.Artists,
-		Location: h.App.Locations,
-		Dates:    h.App.Dates,
-		Relation: h.App.Relations,
-	}
+	var artist model.Artist
 
-	for _, artist := range h.App.Artists {
-		if artist.Id == idNun {
-
+	for _, a := range h.App.Artists {
+		if a.Id == idNum {
+			artist = a
 			break
 		}
 	}
+	log.Println("Artist found:", artist)
 
-	if err := tmpl.ExecuteTemplate(w, "artist.html", data); err != nil {
+	data := ArtistPageData{
+		Artist:   artist,
+		Location: h.App.Locations[artist.Id],
+		Dates:    h.App.Dates[artist.Id],
+		Relation: h.App.Relations[artist.Id],
+	}
+
+	if err := artistTmpl.Execute(w, data); err != nil {
 		log.Println(err)
 		return
 	}
